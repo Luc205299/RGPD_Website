@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Heal The World - Dashboard</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/water.css@2/out/water.css">
+</head>
+<body>
+    <h1>Mon Empreinte Carbone 🌳</h1>
+    <div style="text-align: right;">
+    <a href="/logout"><button style="background-color: #d1d1d1; color: black;">Se déconnecter</button></a>
+</div>
+    
+    <div style="background: #737975; padding: 20px; border-radius: 10px; margin-bottom: 20px;">
+        <h3>Bilan Total : <strong>{{ total_co2 }} kg de CO2</strong></h3>
+        <p>Vous devez planter environ <strong>{{ trees }} arbres</strong> cette année pour compenser.</p>
+    </div>
+    
+
+<hr>
+
+
+
+    <h3>Ajouter un trajet</h3>
+    <form method="post">
+        <label>Mode de transport :</label>
+        <select name="transport">
+            <option value="voiture">Voiture (120g/km)</option>
+            <option value="avion">Avion (250g/km)</option>
+            <option value="train">Train (5g/km)</option>
+            <option value="velo">Vélo (0g/km)</option>
+        </select>
+        <label>Distance (km) :</label>
+        <input type="number" name="distance" step="0.1" required>
+        <button type="submit">Calculer et enregistrer</button>
+    </form>
+
+    <hr>
+    <h3>Historique des trajets</h3>
+    <table>
+        <thead>
+            <tr>
+                <th>Transport</th>
+                <th>Distance</th>
+                <th>CO2 (kg)</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for trip in trips %}
+            <tr>
+                <td>{{ trip[0] }}</td>
+                <td>{{ trip[1] }} km</td>
+                <td>{{ trip[2] }} kg</td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+    <p><small>Conformément au RGPD, vos données sont stockées et chiffrées localement sur ce serveur.</small></p>
+    <section style="margin-top: 50px; border: 1px solid #ff000033; padding: 20px; border-radius: 8px;">
+    <h4 style="color: #d32f2f;">Zone de danger</h4>
+    <p><small>En cliquant sur ce bouton, votre compte et l'intégralité de vos trajets seront définitivement supprimés de nos serveurs locaux.</small></p>
+    <form action="/delete_account" method="post" onsubmit="return confirm('Êtes-vous sûr de vouloir tout supprimer ?');">
+        <button type="submit" style="background-color: #d32f2f; border: none;">Supprimer mon compte définitivement</button>
+    </form>
+</section>
+</body>
+</html>
